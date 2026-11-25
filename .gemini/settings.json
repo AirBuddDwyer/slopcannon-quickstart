@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "slopcannon": {
+      "httpUrl": "https://api.slop.cc/mcp"
+    }
+  }
+}

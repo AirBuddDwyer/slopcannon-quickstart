@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__slopcannon__slopcannon_submit_generation",
+      "mcp__slopcannon__slopcannon_create_render_request",
+      "mcp__slopcannon__slopcannon_create_audio_spot",
+      "mcp__slopcannon__slopcannon_edit_audio_spot_line",
+      "mcp__slopcannon__slopcannon_edit_audio_spot_sound",
+      "mcp__slopcannon__slopcannon_create_ad_pitch",
+      "mcp__slopcannon__slopcannon_create_character",
+      "mcp__slopcannon__slopcannon_add_character_reference",
+      "mcp__slopcannon__slopcannon_publish_character",
+      "mcp__slopcannon__slopcannon_create_publish_link",
+      "mcp__slopcannon__slopcannon_delete_take"
+    ],
+    "deny": [
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/settings.local.json)",
+      "Edit(.claude/hooks/**)",
+      "Write(.claude/settings.json)",
+      "Write(.claude/settings.local.json)",
+      "Write(.claude/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__slopcannon__.*|Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/spend-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

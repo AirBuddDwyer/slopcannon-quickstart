@@ -1,0 +1,15 @@
+# User video projects, audio files, generated refs, and takes stay local
+projects/*
+!projects/README.md
+
+# Secrets & local overrides
+.env
+.env.*
+.claude/settings.local.json
+.gemini/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
