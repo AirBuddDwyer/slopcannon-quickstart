@@ -67,9 +67,21 @@ attestation for them. One yes covers the rest of the session unless the statemen
   (`tools/gpt-image-2`, free on the human's Codex plan) or use pictures the human supplies; look at each one, show them
   to the human, and get their OK on the cast before writing scenes. Uploading them to SlopCannon needs the human's
   rights confirmation like everything else.
-- Mouths stay closed until the first lyric; the singer is on screen for every lyric; nobody in frame stands idle.
+- **Explicit orientation, motion, and cast kinds (official `SKILL.md`):** in every scene, give each named subject an
+  explicit orientation and motion vector in parentheses after its name (e.g., `LEAD (profile, facing frame-left; walks right to left, easy pace)`).
+  Write `"backward-tracking camera"` when characters walk toward a frontal lens and `"seen from behind, backs to camera"` when tracking behind them.
+  For non-human/mascot characters, keep the camera in front and describe the body positively (never write `"no tail"`).
+  Every quote's `cast[]` entry must declare `kind` (`character`, `product`, or `location` — omitting it triggers `409 PRE_RENDER_QUESTION`).
+- Mouths stay closed until the first lyric; generate from a gated `PCM_16` lead-only vocal stem when possible (verify held notes
+  and post-solo entries against the raw vocal waveform, not just Whisper); the singer is on screen for every lyric; nobody in frame stands idle.
 - On-screen text, titles and cards are added afterwards, never generated.
 
-## Finishing
-- Server assembly ("Assemble film" / `slopcannon_start_assembly`) is free. Check the result before calling it done.
+## Reviewing & Finishing
+- **Run `slopcannon_check_take`** (vision + story check, passing `shot` with the scene text) on delivered takes alongside your own
+  visual review. Still inspect back/side views, opening frames (for stray empty-plate flashes), ending frames (for grey-studio dissolves),
+  and lip-sync at playback speed yourself. Show failures to the human — never reroll without approval.
+- **Account storage (35 GiB project allowance):** if you hit `413 STORAGE_LIMIT_EXCEEDED`, stop and tell the human. Never delete
+  a project, take, or asset unless the human names it and tells you to.
+- Server assembly ("Assemble film" / `slopcannon_start_assembly`) is free. (If you generated from a lead-only vocal stem rather than the full mix,
+  assemble locally over the full song master so the final audio matches.) Check the result before calling it done.
 - Tell the human where the finished file is and what flaws you noticed, in one or two lines.

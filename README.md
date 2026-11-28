@@ -6,7 +6,7 @@ What's inside:
 - **The official SlopCannon skill** (how to plan, quote, generate, review, and assemble a video), pre-wired in both `.agents/skills/` and `.claude/skills/`.
 - **Agent-agnostic house rules** (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`): storyboard first, rights confirmation, no cast leaks, and **no spending without your explicit OK for the exact amount**.
 - **Built-in Claude Code spend guard** (`.claude/hooks/spend-guard.mjs`): forces confirmation before any call that can spend credits.
-- **Lessons from 75+ finished videos** (`docs/`):
+- **Lessons from 80+ finished videos** (`docs/`):
   - [**SlopCannon Guide & *Ironic* Case Study**](docs/slopcannon-guide.md) — start here.
   - [**The Biggest Mistakes You Can Make**](docs/slopcannon-mistakes.md) — real war stories (backwards hoops, oversized gyms, grey-studio dissolves) and how to avoid them.
   - [**Cinematography Brief**](docs/cinematography-brief.md) — standing camera, framing, and acting rules (source: ViceLitty).

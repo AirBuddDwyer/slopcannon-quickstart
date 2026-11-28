@@ -63,6 +63,12 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
 - Every scene 5-15 s, local cards included (the validator checks all of them); fold short cards into a neighbour [lint] [board].
   Beats cap at 2,800 characters: trim location and camera words, never wardrobe or face locks [lint] [Loyal YYH, Slop Cannon ad].
 
+### Original plots and dialogue (Save the Cat)
+- **Use Blake Snyder's Save the Cat methodology** whenever you invent the plot or write dialogue (episodes, shorts, skits, narrative music videos). Shot-for-shot music video remakes still lead with the original's beat map (Thong Song lesson) and use Save the Cat for any original framing or B story.
+- **Logline + Genre + Save the Cat moment first:** nail the one-sentence logline (irony, mental picture, cast/budget fit, title), pick 1 of the 10 genres (Fool Triumphant, Buddy Love, Monster in the House, Golden Fleece, Out of the Bottle, Dude with a Problem, Rites of Passage, Whydunit, Institutionalized, Superhero), and give the lead an early Save the Cat beat that makes the viewer root for them.
+- **Map the 15-beat sheet scaled to runtime %** before writing prompts: Opening Image (0–1%) → Theme Stated (~5%) → Set-Up (1–10%) → Catalyst (~10%) → Debate (10–20%) → Break into Two (~20%) → B Story (~22%) → Fun and Games (20–50%, Promise of the Premise) → Midpoint (~50%, false victory/defeat + stakes rise) → Bad Guys Close In (50–75%) → All Is Lost (~75%, opposite of Midpoint + whiff of death) → Dark Night of the Soul (75–80%) → Break into Three (~80%, A+B collide) → Finale (80–99%) → Final Image (99–100%, mirrors Opening Image). Under 2 min: compress to the 7 core beats.
+- **Scene & dialogue craft:** every scene needs an emotional polarity turn (`+ → -` or `- → +`) and clear conflict; bury exposition inside visual action (**Pope in the Pool**); keep to one impossible premise (**Double Mumbo Jumbo**); make every character's voice distinct (**Bad Dialogue Test**); keep lines short enough for clean 5–15 s lip-sync windows.
+
 ### Space and locations
 - **A wrong space ruins the ENTIRE video** [Moonlight, Smells Like Teen Spirit: both F tier]. Spell out size, crowding and
   distances in every scene of a key location; check scale in the test scene.
@@ -78,6 +84,12 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
 - **No cast leaks.** Never name or describe a character outside the scenes they're cast in, not even in the bible. Every
   scene gets "CAST LIMIT: the only cartoon characters in this scene are X, Y; no lookalikes; everyone else is a photoreal ..."
   [lint] [Opposites Attract, Teen Spirit].
+- **Explicit orientation & motion vectors (official `SKILL.md`):** give every named subject in every shot its facing and travel
+  direction in parentheses right after its name (`LEAD (profile, facing frame-left; walks right to left, easy pace)`). Use
+  `"backward-tracking camera"` when characters walk toward a frontal lens, and `"seen from behind, backs to camera"` when tracking
+  behind them. For non-human/mascot characters, keep the camera in front and describe the body positively (never `"no tail"`).
+- **Explicit `cast[].kind`:** every quote's `cast[]` entry must declare `character`, `product`, or `location` (missing `kind`
+  now returns `409 PRE_RENDER_QUESTION`).
 - Named refs bleed onto unnamed body parts (unnamed shoes took a cast member's boots; one character caught another's ear).
   Say what the object is and what it is NOT [Return of Legends].
 - **Multi-person rooms need a BLOCKING MAP** written into every scene, or people swap places between cuts [Trapped Ch.3].
@@ -190,9 +202,9 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
 
 ## 7. Checklist: before every quote, and again before firing
 0. Pitch passes section 2; the song is signed off as finished.
-1. Storyboard signed off by the director; brief-coverage table shown; lead on camera 40-50%.
-2. Test scene(s) = riskiest beats, reviewed before the batch; key locations' scale checked in the test.
-3. `tools/lint_cast.py` PASS and the hand checks below, run again after ANY plan edit: cast leaks, CAST LIMIT, scene lengths, beat length, refs present and sized, location on every
+1. Storyboard signed off by the director; brief-coverage table shown; lead on camera 40-50%. (For original stories/shorts, Save the Cat beats and polarity turns mapped.)
+2. Test scene(s) = riskiest beats, reviewed before the batch (including `slopcannon_check_take` with `shot` plus manual inspection); key locations' scale checked in the test.
+3. `tools/lint_cast.py` PASS and the hand checks below, run again after ANY plan edit: cast leaks, CAST LIMIT, `cast[].kind` set (`character`/`product`/`location`), orientation/motion vectors on every subject, scene lengths (5–15 s, local scenes included), beat length, refs present and sized (<= 768 KiB), location on every
    character scene, vague distance words, the 10% location note.
 4. Ref table: every concept still, prop and set attached; no studio backdrops; plates people-free and showing what the
    scene names; BACKGROUND LOCK on every close-up.

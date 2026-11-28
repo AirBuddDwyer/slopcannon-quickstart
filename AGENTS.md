@@ -35,9 +35,12 @@ Before any song or image is uploaded, show SlopCannon's rights statement word fo
   `python3 tools/lint_cast.py projects/<name>/plan.json --bible "<bible text>"`
   It must show 0 errors before quoting.
 - **Reference images before the storyboard:** every recurring character needs a **hi-res close-up face ref** plus full-body outfit ref(s) (one per distinct costume/state); inspect every location plate carefully (no people in plates, check physical geometry like hoops/doors). Use `tools/gpt-image-2` (or any image generator the human prefers), inspect each image, and get the human's OK before writing scenes.
-- Mouths stay closed until the first lyric; generate from a gated lead-only vocal stem when possible; nobody in frame stands idle.
+- **Explicit orientation, motion, and cast kinds (official `SKILL.md`):** in every scene, put each named subject's facing and travel vector in parentheses after its name (e.g., `LEAD (profile, facing frame-left; walks right to left, easy pace)`). Use `"backward-tracking camera"` when subjects walk toward a frontal lens and `"seen from behind, backs to camera"` when tracking behind them. For non-human/mascot characters, keep the camera in front and describe bodies positively (never write `"no tail"`). On every quote, set `cast[].kind` explicitly (`character`, `product`, or `location` — omitting `kind` is refused `409 PRE_RENDER_QUESTION`).
+- Mouths stay closed until the first lyric; generate from a gated `PCM_16` lead-only vocal stem when possible (verify held notes and post-solo entries against the raw vocal waveform, not just Whisper); nobody in frame stands idle.
 - On-screen text, titles, and cards are added afterwards, never generated.
 
-## Finishing
+## Reviewing & Finishing
+- **Run `slopcannon_check_take`** (vision + story check, passing `shot` with the scene text) on delivered takes alongside your own visual review. Still inspect back/side views, opening frames (for stray empty-plate flashes), ending frames (for grey-studio dissolves), and lip-sync at playback speed yourself. A failed check is shown to the human — never rerolled without approval.
+- **Account storage (35 GiB project allowance):** if an upload or quote returns `413 STORAGE_LIMIT_EXCEEDED`, stop and tell the human. Never delete a project, take, or asset to make room unless the human names it and tells you to.
 - Server assembly ("Assemble film" / `slopcannon_start_assembly`) is free. (If you generated from a lead-only vocal stem rather than the full mix, assemble locally over the full song master so the final audio matches.)
-- Check the finished video (including the end of takes for grey-studio dissolves and lip-sync at playback speed) and tell the human where the finished file is and any flaws you noticed.
+- Check the finished video and tell the human where the finished file is and any flaws you noticed.

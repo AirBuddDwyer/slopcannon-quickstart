@@ -100,3 +100,11 @@ The [names] are the videos where each lesson was learned.
 - Never attach only a chest-up closeup ref in a wide shot when lower-body proportions matter: pair face closeup + full-body ref. [Smoovdolph]
 - Never reroll the same scene more than once; after one failed reroll, solve it with a free local fix (trimming stray opening frames, cutaway cover, 16:9 edge crop, or still zoom). [I'm Blue, Break Stuff, Space Jam]
 - Never submit more than ~45 scenes in flight at once; batch large projects under concurrent admission limits.
+- Never size a ref as `786 × 1024` bytes (the real ceiling is `786,432` bytes = `768 KiB`), and never upload a 24-bit stereo WAV as `generation_master.wav` when `PCM_16` keeps it comfortably under the 90 MiB upload cap.
+- Never omit `cast[].kind` (`character`, `product`, or `location`) on a quote, never leave a subject without an explicit orientation/motion vector `(facing ...; moves ...)`, and never write `"no tail"` for a non-human character (describe the body positively and keep the camera in front).
+- Never trust a tight bare-shoulder halter close-up ref if scenes hit `content_moderation`: swap to a covered/strapped close-up or full-body ref before rewriting prompts.
+- Never stage a wide vehicle-cab interior without an explicit `SEATING LOCK` (driver seated back completely behind the steering wheel) or a high-angle-to-MCU room split without `FULL 16:9 WIDESCREEN FILL: NO black bars, NO pillarbox`.
+- Never attach clean photoreal character/location refs alongside a stylised optical-overlay hero ref (e.g. sketch-over-live-action): the clean refs dilute the stylised effect back into plain live-action; anchor stylised refs directly to 1-FPS frames of the original video.
+- Never trust Whisper alone around sustained held notes or post-solo verse entries: verify onsets against the raw lead-vocal RMS waveform so mouths do not open early on solo tails or breaths.
+- Never put local still/diagram scenes outside `5,000–15,000 ms` (the timed-plan validator checks every scene), and prefix stunt/action refs with `PROP_` so `lint_cast.py` does not treat them as a second character.
+- Never skip checking the opening frames of every take: cover stray opening empty-plate flashes for 0 credits by extending the previous take's spare tail.
