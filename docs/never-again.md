@@ -108,3 +108,12 @@ The [names] are the videos where each lesson was learned.
 - Never trust Whisper alone around sustained held notes or post-solo verse entries: verify onsets against the raw lead-vocal RMS waveform so mouths do not open early on solo tails or breaths.
 - Never put local still/diagram scenes outside `5,000–15,000 ms` (the timed-plan validator checks every scene), and prefix stunt/action refs with `PROP_` so `lint_cast.py` does not treat them as a second character.
 - Never skip checking the opening frames of every take: cover stray opening empty-plate flashes for 0 credits by extending the previous take's spare tail.
+- Never use rigid studio WAV overlays on spoken dialogue takes where the video model inserted natural acting beats/pauses: keep each dialogue take's embedded audio so lip-sync stays locked.
+- Never upload an entire previously finished music video just to add new dialogue bookends: upload only the new dialogue master and splice the existing finished 2K MP4 locally for 0 credits.
+- Never shoot car-heavy interior/driving scenes with only an exterior parked-car plate: build a dedicated empty `LOC_CAR_INTERIOR` plate so steering wheels, doors, and seating never scramble.
+- Never skip a pre-RVC sidechain noise gate + `adeclick` on `generation_master.wav` when RVC amplifies quiet `-45 dB` UVR bleed into audible ticks during silent instrumental breaks.
+- Never write bare `"three-quarter"` framing on non-camera-look scenes without naming a concrete off-camera gaze target (`looking at the road / talking to co-star — never into the lens`), or the model defaults to staring into camera.
+- Never leave profanity substrings, weapon words, or standoff words (`"cockily"`, `"shotgun"`, `"STANDOFF"`) in prompts: automated `provider_rejected_input` text filters reject them even when explicit audio clears. Convey confrontation tension through posture, lighting, and eye contact instead.
+- Never pack a rapid multi-bar verse with `0.5 s` pauses into one giant `<d>` block: split into exact per-bar millisecond `<d>` spans with matching syllable counts so lip-sync never drifts mid-scene.
+- Never whip-cut into a tight `MCU` two-shot between two cutout-ref characters without anchoring explicit outdoor/room landmarks in every frame, or the cut drops into a flat grey studio backdrop; lock a single continuous `MWS` instead.
+- Never upload a reference image over 8 MB: the API now rejects references above 8 MB with `picture_too_large` (422); keep refs compressed as JPEGs well under the cap.
