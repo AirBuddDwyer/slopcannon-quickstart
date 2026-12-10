@@ -56,14 +56,18 @@ attestation for them. One yes covers the rest of the session unless the statemen
 - **Storyboard before anything costs money:** a table with, per scene, the time range, the lyric, who is on screen, the
   action, the camera (shot size, angle, move), the location, the references attached and the estimated credits.
   Get the human's OK on it before the first quote.
-- **No cast leaks:** never name or describe a character in a scene they are not cast in, not even in the creative bible.
-  Every scene gets a line "CAST LIMIT: the only cartoon characters in this scene are X, Y; no lookalikes; everyone else is
-  a photoreal …". If Python is installed, check with
+- **No cast leaks & face locks:** never name or describe a character in a scene they are not cast in, not even in the creative bible.
+  Every scene gets a `CAST LIMIT` line explicitly tying each character's full-body and face close-up refs together as one person
+  (`CAST LIMIT: the only named characters in this scene are X (+X_FACE, the same person's face), Y; no lookalikes; everyone else is
+  a photoreal …`), followed by `X = the X and X_FACE refs: <concise invariant features>; FACE LOCK: same face and outfit in every shot.`
+  (plus `"exactly ONE <name>, nobody else"` on solo push-ins/close-ups). If Python is installed, check with
   `python3 tools/lint_cast.py projects/<name>/plan.json --bible "<bible text>"` (plan format:
   `{"scenes": [{"cast": ["HANK_HILL", "LOC_KITCHEN"], "beat": "…"}]}`; `LOC_`/`PROP_` tokens are not characters).
   It must show 0 errors before quoting.
-- **Reference images before the storyboard:** every recurring character, every lasting change to a character (costume,
-  injury, damage) and every location gets its own reference image. Make them with the `codex-image-gen` skill
+- **Reference images before the storyboard:** every recurring character gets a **hi-res close-up face ref** (`X_FACE`) plus
+  full-body outfit ref(s) (one per lasting costume/state), built on the main location plate (`NO grey studio backdrop`) with the
+  real source photo FIRST + `"do NOT beautify"` (and `X_FACE` anchored to **both** the generated full-body ref and the original
+  real photo), plus empty people-free location plates. Make them with the `codex-image-gen` skill
   (`tools/gpt-image-2`, free on the human's Codex plan) or use pictures the human supplies; look at each one, show them
   to the human, and get their OK on the cast before writing scenes. Uploading them to SlopCannon needs the human's
   rights confirmation like everything else.

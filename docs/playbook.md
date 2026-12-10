@@ -102,26 +102,42 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
 - Transformations: ONE locked-off shot, one-step change (a puff of smoke, then the creature in the same spot), the finished
   creature as a cast ref, "the room never changes". If stages are needed, every stage ref on the SAME base: same spot,
   framing, camera, room [Huang Doggy Dogg: staged refs made him teleport].
-  [Lateralus]; Kendrick = Plankton; Kanye = Cleveland or SpongeBob per project.
 - Check who takes a hit against the video's own logic. A slap is written as the slapper's action in her shot ("winding up
   to slap HIM; nothing touches her"), then a HARD CUT to his face; a whip pan next to it renders as her being hit [Loyal YYH S28].
+- One actor in two roles: a full-body ref per role sharing one face ref (deduped so the face ref is only attached once),
+  separate speaker IDs, and "two separate people with the same face, never swap clothes" whenever both are in a scene [Steal My Sunshine].
+- Troupes and big bands: one fixed group ref (`TROUPE_X`) on the stage plate instead of letting SlopCannon invent extras
+  [Benny Lava, Frogue, Addicted To Slop].
+- Rough action with no contact: "play AT them like a threat ... nobody is hit or touched"; guns: "muzzle pointing straight up,
+  never at anyone" [Breaking The Law, Hey Man Nice Shot]. Exaggerated proportions hold with a multi-angle turnaround ref [Come to Life].
 
 ### References
-- Every concept still the director made, every recurring prop and every set is attached to its scenes; print the per-scene ref
+- Every concept still, every recurring prop and every set is attached to its scenes; print the per-scene ref
   table before the first quote. Text-only locations come out generic [Blinding Lights: ~5 rerolls].
-- **Faces:** eyes visible (glasses or mask off) -> a ref showing the real eyes [Family Tradition]. Eyes hidden or closed, or
-  any real person -> a face close-up ref beside the full-body ref in every scene, plus a written FACE LOCK [Slop Cannon ad,
-  It Wasn't Me: no drift in 21 scenes]. A real person needs 2-3 face refs (front, 3/4, profile) [Ænema: Asmongold drifted].
-- **Black voids** (four causes, one rule): every scene with a character has a location ref attached [lint], every tight
-  close-up has a BACKGROUND LOCK naming the plate, and no ref sits on a gray/white/black studio backdrop (a white-void shot gets a white cyclorama ref and "stays inside the location"). A tight cutout can
-  still beat the lock, so check close-ups first on the review sheet [Black Hole Sun, Gimme Some More, Pyramids, Loyal YYH,
-  Return of Legends S10, Ænema S05/S07/S41].
+- **Faces (anti-drift workflow):**
+  - **Ref generation:** put the real source photo FIRST (`--image` #1) and prompt `"keep exact real face, do NOT beautify"` so image-gen doesn't smooth distinctive features into a generic actor [Christmas]. When generating the tight `*_FACE` close-up ref, pass **both** the generated full-body ref (for matching collar/hat/light) and the original real photo (to prevent generation-of-a-generation facial drift).
+  - **Eyes & angles:** if eyes show (glasses or mask come off), attach a ref showing the real eyes [Family Tradition]. For any real person or obscured-eye character, attach a dedicated hi-res face close-up ref (`X_FACE`) beside the full-body ref (`X`) in every scene [Slop Cannon ad, It Wasn't Me: no drift in 21 scenes]. Real people who drift across angles benefit from 2–3 face refs (front, 3/4, profile) [Ænema].
+  - **Scene binding syntax:** explicitly bind the two refs as ONE person in every scene prompt:
+    `CAST LIMIT: the only named characters in this scene are X (+X_FACE, the same person's face); no lookalikes; everyone else is a photoreal ...`
+    followed by `X = the X and X_FACE refs: <concise invariant features>; FACE LOCK: same face and outfit in every shot.`
+    On solo push-ins or tight close-ups, also write `"exactly ONE <name>, nobody else"` so the face ref never spawns a background duplicate [Trapped Ch.12, Truth Between Us], and keep drift-prone faces in MCU/CU for singing lines [Breaking The Law].
+- **Black voids & grey-studio dissolves:** every scene with a character has a location ref attached [lint], every tight
+  close-up has a BACKGROUND LOCK naming the plate, and no ref sits on a grey/white/black studio backdrop (make refs on the
+  location they are mostly seen in; a white-void shot gets a white cyclorama ref and "stays inside the location"). A tight cutout can
+  still beat the lock, so check close-ups and the END of every take on the review sheet [Black Hole Sun, Gimme Some More, Pyramids, Loyal YYH,
+  Return of Legends S10, Ænema S05/S07/S41, SexyBack].
 - A reference beats the prompt for wardrobe. An outfit change needs a second ref per look, attached only to its scenes
   [Trapped Ch.1].
 - A cutout prop ref is used as that literal object. Describe screen graphics; don't attach a prop for them [Loyal YYH S09].
 - A changed gag image = generate a new ref with the change; the prompt won't edit it [Hypnotize].
-- Codex title cards can add a real anime character on their own: every card prompt says "NO characters, NO people", and
-  every card gets looked at [Propane Ball Z: Goku].
+- Stylised worlds: anchor every new ref on 1 fps frames of the original or on one approved style image; food and products on
+  a real product photo [Take On Me, Chinese Peptides].
+- Empty plates and alternate looks are edits of an approved ref (remove the character; "keep the exact same scene" for a VHS
+  look) [I'm Blue, Hey Man Nice Shot]. Signs baked into a plate survive generation [Breaking The Law].
+- Hard stunts get their own mid-air ref (`PROP_` token) [Never Gonna Give You Up]; band gags an instrument-locked group ref
+  [Chinese Peptides].
+- Generated title cards can add a stray character on their own: every card prompt says "NO characters, NO people", and
+  every card gets looked at [Propane Ball Z].
 
 ### Vocals and lip-sync
 - Generate from a LEAD-ONLY mix and time the tags against the lead stem; assemble with the best-sounding render, checked by
@@ -185,6 +201,14 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
 | Wrong person on screen during a line | Splice the right character from another take [Trapped Ch.1]; or cover with a local montage or card [It Wasn't Me S20] |
 | Shot only too slow | Speed up 1.25x + `minterpolate` (the director couldn't tell) [Closer S09] |
 | Clip audio jumps inside its range (blocks all assembly) | Find it with windowed cross-correlation; don't propose a paid reroll to unblock a download [Wake Me Up, Black Hole Sun] |
+| Mouth opens early | Slide the take later with two assembly inserts; cover the gap with a neighbouring cutaway [Hey Man Nice Shot] |
+| Stray frames at a take's start | Run the previous take a few frames longer and start this one after them [Break Stuff, Take On Me] |
+| Black strip down one side | Crop to 16:9 and scale back up [Space Jam] |
+| Duplicate character in the background | Local image-edit clean plate of that region only, feathered and tracked by phase correlation [Truth Between Us, Come to Life] |
+| Take talks slower than the line | Measure onset and span, retime with `setpts` [Herzogesagt] |
+| Take runs the wrong way (dry to rain) | Play it reversed [In the End] |
+| Something moves that shouldn't (stuck car) | Cut there and cover with the start of a later shot [Christmas] |
+| Screen or jumbotron content | Chroma-green screen in the plate, key the shot in locally [Break Stuff] |
 - Tracking overlays follow the subject and end ~0.2 s before the cut [It Wasn't Me: fixed CCTV box drifted].
 
 ## 6. Finish and deliver
@@ -208,7 +232,7 @@ Companion: `cinematography-brief.md` (camera, acting, crowds).
    character scene, vague distance words, the 10% location note.
 4. Ref table: every concept still, prop and set attached; no studio backdrops; plates people-free and showing what the
    scene names; BACKGROUND LOCK on every close-up.
-5. Faces: real-eye ref where eyes show; face close-up ref where eyes are hidden; 2-3 face refs for a real person.
+5. Faces: real-eye ref where eyes show; hi-res face close-up ref paired with full-body ref (real photo first + `"do NOT beautify"`, close-up anchored to both full-body ref and real photo); `X (+X_FACE, the same person's face)` in `CAST LIMIT` + `FACE LOCK` in every scene; `"exactly ONE <name>"` on solo close-ups; 2-3 face refs for a real person.
 6. Space: sizes and distances written; gyms "small, packed"; no tunnels; anatomy and identity locks; BLOCKING MAP in
    multi-person rooms.
 7. Lip-sync: lead-only generation mix; mouths closed before the first lyric; singer on screen for every lyric; SCREEN

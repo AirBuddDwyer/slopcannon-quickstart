@@ -39,7 +39,7 @@ Decide the list at planning time, show the user the images, and only then write 
 | Kind | How many | Notes |
 | --- | --- | --- |
 | Character | one per character, plus one per **state** | A state is anything that must stay different for several scenes: a costume change, an injury, damage, wet, older. Text alone does not hold a state; a ref does. |
-| Face close-up | one per human whose eyes must be right | Attach it together with the full-body ref. |
+| Face close-up | one per recurring character (especially real people or when eyes show) | Tight head-and-shoulders portrait with covered collar/shoulders (avoid bare-shoulder crops that trigger moderation). Attach it together with the full-body ref in every scene. |
 | Location plate | one per location | Empty: no characters, no people. Say "background plate". |
 | Prop | only the ones the story turns on | Name the token `PROP_...`. |
 
@@ -50,9 +50,9 @@ SlopCannon takes at most **9 references per scene** (characters + faces + props 
 
 - **16:9 always**, and say the medium first: "Photorealistic 35mm film still, 16:9, ..." or "Clean 2D animated-film look, 16:9, ...".
 - End with "no text overlays, no watermark, no captions, no brand logos".
-- **Character refs go on a plain neutral background** (or on the one location the character is mostly seen in). The
-  ref's own background follows the character into close shots set somewhere else.
-- Whole figure visible, mouth closed, eyes clearly visible, neutral pose. For a band member, the instrument is in the ref.
+- **Character & face backgrounds:** generate character and face refs **on the main location plate** they are mostly seen in (`--image loc_main.png` + `"NO grey studio backdrop"`). Plain grey/white/black studio backdrops can outvote the location plate and cause black voids or mid-take grey-studio dissolves — especially with 2+ characters. Never put a character on an unrelated outdoor background (e.g. snowy trees) if they have indoor close-ups, because that background bleeds into tight shots.
+- **Stop beauty bias on real faces:** pass the real source photo as **Reference #1** (`--image "$REAL_SRC"`) and write `"keep exact real face, do NOT beautify; instantly recognisable as the same person"`. When generating the tight `*_FACE` close-up ref, pass **both** the generated full-body ref (to match collar, hat, and lighting) **and** the original real photo (so the face stays anchored to the real source instead of drifting over a generation-of-a-generation chain).
+- Whole figure visible, mouth closed, eyes clearly visible (if glasses/mask ever come off, make a real-eye ref), covered collar/shoulders on close-ups, neutral pose. For a band member, the instrument is in the ref.
 - **States are edits of the approved master**, not new images: pass the master as `--image` and write "Keep this exact
   character ... change only these things: ...". This is what keeps the face and outfit the same from state to state.
 - **Location plates:** describe the place, the light source and the time of day; add "no people, no characters, empty".
@@ -75,9 +75,10 @@ ST="Photorealistic 35mm film still, 16:9, film grain, no text overlays, no water
 g(){ out=$1; shift; [ -e "$out" ] && { echo "skip $out"; return; }
   echo "=== $out"; log=$(../../../tools/gpt-image-2 "$@" --output "$out" 2>&1); echo "$log" | tail -1
   [ -e "$out" ] || { echo "FAILED $out"; echo "$log" | grep -qi "usage limit" && { echo "CODEX LIMIT - stopping"; exit 3; }; }; }
-g hero.png          --image ../source/hero_model_sheet.png --prompt "$ST Full-body character reference of ..., plain grey studio background, mouth closed."
-g hero_injured.png  --image hero.png --prompt "$ST Keep this exact character. Change only these things: ..."
-g loc_street.png    --prompt "$ST Background plate, no people, no characters: ..."
+g loc_street.png    --prompt "$ST Background plate, COMPLETELY EMPTY, no people, no characters: ..."
+g hero_full.png     --image ../source/hero_real.jpg --image loc_street.png --prompt "$ST Full-body character portrait of the EXACT person from the first reference image (keep exact real face, do NOT beautify) dressed in ..., standing on the street from the second reference image, mouth closed, exactly two arms, NO grey studio backdrop."
+g hero_face.png     --image hero_full.png --image ../source/hero_real.jpg --prompt "$ST Tight head-and-shoulders close-up portrait of the EXACT same person from the first two reference images (keep exact real face, do NOT beautify; matching collar/outfit and lighting from the first reference), eyes clear, mouth closed, NO grey studio backdrop."
+g hero_injured.png  --image hero_full.png --image ../source/hero_real.jpg --prompt "$ST Keep this exact character and real face (do NOT beautify). Change only these things: ..."
 echo "REFS DONE"
 ```
 

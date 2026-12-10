@@ -26,6 +26,9 @@ The [names] are the videos where each lesson was learned.
 - Never leave a location without a scene cap. [Juicy: 8 boat scenes]
 - Never fire when ~10% or more of the scenes look alike without flagging it first. [Juicy]
 - Never keep the lead on camera for more than about half the runtime. [Ænema]
+- Never assume a fact in the plan reads on screen: for each one, name the shot and the visible thing that carries it, and keep it through the prompt stage. [Take Da Charge]
+- Never pack more story than the song has room for; every event needs beat time to land. [Take Da Charge]
+- Never storyboard the intro before measuring the song's real downbeat on the instrumental stem. [Hey Man Nice Shot]
 
 ## Space
 - Never write ambiguous words like "distant" or "silhouettes" for emotional distance (agent-to-agent instructions amplify it literally); give concrete proximity in feet and show emotional distance via body language (turning away). [Moonlight]
@@ -39,29 +42,48 @@ The [names] are the videos where each lesson was learned.
 
 ## Cast
 - Never name or describe a character outside their own scenes, the bible included. [Opposites Attract, Teen Spirit]
-- Never put several people in a room without a BLOCKING MAP. [Trapped Ch.3]
+- Never let a character appear before their entrance; write the spot EMPTY in every earlier scene. [Hey Man Nice Shot]
+- Never put several people in a room or a car without a BLOCKING MAP (seat by seat in a car). [Trapped Ch.3, Some Cut]
+- Never leave a posture implied from the scene before: every scene restates who is sitting, standing, or on the floor. [Trapped Ch.6]
 - Never raise one arm without saying where both hands are. [Strickland]
 - Never write a crowd or a transformation without "exactly two arms, each character exactly once". [Dead Man's Party]
+- Never shoot a solo push-in or a foreground close-up over a background without "exactly ONE <name>, nobody else": both duplicated the character. [Trapped Ch.12, Truth Between Us]
+- Never turn a character back-to-front in one take (a third arm grows); cut instead. [Frogue]
 - Never leave an insert's object unnamed; say what it is and what it is NOT. [Return of Legends]
+- Never stage a hide gag with the watcher behind the hider; the watcher faces the hider's front and the camera sees the back. [Let Her Gnome]
+- Never drop the scale ref from a scene where a human and small characters share the frame, not even to fit the length cap. [Let Her Gnome]
 - Never stage a transformation across refs with different spots or rooms. [Huang Doggy Dogg]
 - Never write a hit without checking who should take it. [Loyal YYH]
+- Never write "looks back at her" with both in one two-shot: give the look its own single, the other person out of frame. [Take Da Charge]
 - Never write "toddler" for size. [Closer]
+- Never pair "lateral tracking with the chase" with a run direction; lock the camera off and say who is in front and which way both face. [GPU Thang]
+- Never give a distinctive face that drifts at distance their singing lines in mid or wide shots; keep them in MCU/CU. [Breaking The Law]
 
 ## Refs
 - Never leave a concept still, recurring prop or set as text only. [Blinding Lights]
-- Never use a ref on a studio backdrop. [Black Hole Sun]
+- Never make a ref on a studio backdrop (voids, grey line-ups) or on a location it won't be seen in (that background bleeds into close-ups); make it on the background it is mostly seen against. [Black Hole Sun, Crash Into Me, Christmas]
 - Never a character without a location ref, or a close-up without a BACKGROUND LOCK. [Gimme Some More, Loyal YYH, Return of Legends, Ænema]
 - Never show eyes without a real-eye ref. [Family Tradition]
 - Never skip a dedicated hi-res close-up face ref for a recurring character (especially when eyes show or casting a real person): full-body outfit refs alone let the face drift off-model. [Slop Cannon ad, Ænema, Ironic]
+- Never let image-gen beautify a real face: pass the real photo FIRST (`--image` #1) and prompt `"do NOT beautify; instantly recognisable as the same person"`. When generating a `*_FACE` close-up ref, pass **both** the generated full-body ref and the original real photo so the collar/outfit match while the face stays anchored to the real source. [Christmas]
+- Never attach one face ref twice in the same scene (dedupe when one actor plays two roles sharing a face ref). [Steal My Sunshine]
 - Never expect the prompt to beat a ref on wardrobe; a new look is a new ref. [Trapped Ch.1]
+- Never put a hero logo prop only inside a character ref when the logo must stay crisp in wides: attach the dedicated `PROP_` ref too, and never put it on a shared crowd ref. [Christmas, Break Stuff]
 - Never attach a prop ref for a screen graphic. [Loyal YYH]
-- Never trim wardrobe or face words to fit the length cap. [Loyal YYH]
+- Never trim wardrobe or face words to fit the length cap; drop location look text first. [Loyal YYH, Breaking The Law]
+- Never ask the image tool for "object + living face" in one go; make the object first, then add the face as an edit. [Crash Into Me]
+- Never make a flying or landscape real-person ref on its own sky; make it on that landscape. [In the End]
+- Never name a Western music video or "porcelain-pale" when styling an East Asian character in image-gen; lock the look to an approved portrait. [Addicted To Slop]
 - Never use a generated card unseen, or prompted without "NO characters". [Propane Ball Z]
 - Never generate on-screen text; add it locally. [It Wasn't Me, Ænema]
+- Never keep a "no signs" line when the plates carry signs; say the only writing is the signs in the location ref. [Steal My Sunshine]
+- Never leave a phone or screen as a white glow when the story needs what is on it: plan the screen content and pin it locally. [Take Da Charge]
 
 ## Lip-sync
 - Never generate from the full-vocal mix; lead only. [Pyramids]
+- Never trust vocal-splitting `--split-backing-vocals` on gang-vocal choruses without comparing lead-only vs full-vocal loudness first. [Chinese Peptides]
 - Never open a mouth before the first lyric, and never time it from memory. [Moonlight]
+- Never let a singing take run 3+ s past its last line with the singer's face on screen; cut at the line end or plan a cutaway for the gap. [Let Her Gnome]
 - Never show a non-singer during a lyric without the singer in the shot. [It Wasn't Me, Do Not Come]
 - Never give a second character ad-lib tags inside someone else's verse. [Hypnotize]
 - Never write "cut to him on each reply"; give a second-by-second SCREEN ORDER. [It Wasn't Me]
@@ -79,8 +101,10 @@ The [names] are the videos where each lesson was learned.
 ## Crowds and bands
 - Never leave anyone idle in frame while someone sings. [Hacker]
 - Never write a crowd that stares or moves in unison. [Tonight Tonight, Creed One]
+- Never fill a story video with waving or default bobbing; give non-singers a small period-right object or fidget. [Regulate]
 - Never write a big daytime wall of women. [Thong Song]
-- Never show a stage with a band member missing, an instrument unplayed, or an instrument swapped. [Hey Ya]
+- Never show a stage with a band member missing, an instrument unplayed, or an instrument swapped; restate the band's positions in every wide. [Hey Ya, Break Stuff]
+- Never center a drummer directly behind the lead singer in a wide; offset the drum riser into the open gap between bandmates so he stays unobstructed. [Mother]
 
 ## Finish
 - Never build one giant ffmpeg filter graph. [Black Hole Sun]
@@ -116,4 +140,6 @@ The [names] are the videos where each lesson was learned.
 - Never leave profanity substrings, weapon words, or standoff words (`"cockily"`, `"shotgun"`, `"STANDOFF"`) in prompts: automated `provider_rejected_input` text filters reject them even when explicit audio clears. Convey confrontation tension through posture, lighting, and eye contact instead.
 - Never pack a rapid multi-bar verse with `0.5 s` pauses into one giant `<d>` block: split into exact per-bar millisecond `<d>` spans with matching syllable counts so lip-sync never drifts mid-scene.
 - Never whip-cut into a tight `MCU` two-shot between two cutout-ref characters without anchoring explicit outdoor/room landmarks in every frame, or the cut drops into a flat grey studio backdrop; lock a single continuous `MWS` instead.
-- Never upload a reference image over 8 MB: the API now rejects references above 8 MB with `picture_too_large` (422); keep refs compressed as JPEGs well under the cap.
+- Never expect a fast camera orbit while the cinematography bible's default (`"Avoid ... orbits"`) is active; override it explicitly on orbit scenes (`DELIBERATE EXCEPTION`). [ACCELERANDO]
+- Never write a pipe or bong hit in one clause; write the steps (mouthpiece inside the lips, lift off, smoke only from the mouth). [Let Her Gnome]
+- Never upload a reference image over 8 MB: the API now rejects references above 8 MB with `picture_too_large` (422); keep refs compressed as JPEGs well under the cap (<= 768 KiB recommended).
